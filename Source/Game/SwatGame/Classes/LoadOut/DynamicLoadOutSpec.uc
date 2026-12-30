@@ -40,10 +40,6 @@ simulated function float GetTotalWeight() {
   local class<SwatAmmo> AmmoClass;
 
   local class NightVisionClass; // special case
-  local class OptiwandGenericClass;
-  local class WeaponGenericClass;
-  local class TacticalAidGenericClass;
-  local class GrenadeGenericClass;
 
   for(i = 0; i < Pocket.EnumCount; i++) {
     pock = Pocket(i);
@@ -85,21 +81,16 @@ simulated function float GetTotalWeight() {
       case Pocket_EquipFive:
       case Pocket_EquipSix:
       case Pocket_Toolkit:
-        OptiwandGenericClass = class(DynamicLoadObject("Engine.OptiwandBase", class'class'));
-        WeaponGenericClass = class(DynamicLoadObject("Engine.SwatWeapon", class'class'));
-        TacticalAidGenericClass = class(DynamicLoadObject("Engine.QualifiedTacticalAid", class'class'));
-        GrenadeGenericClass = class(DynamicLoadObject("Engine.SwatGrenade", class'class'));
-
-        if(ClassIsChildOf(LoadOutSpec[i], OptiwandGenericClass)) {
+        if(ClassIsChildOf(LoadOutSpec[i], class'Engine.OptiwandBase')) {
           OptiwandClass = class<OptiwandBase>(LoadOutSpec[i]);
           total += OptiwandClass.default.Weight;
-        } else if(ClassIsChildOf(LoadOutSpec[i], WeaponGenericClass)) {
+        } else if(ClassIsChildOf(LoadOutSpec[i], class'Engine.SwatWeapon')) {
           WeaponClass = class<SwatWeapon>(LoadOutSpec[i]);
           total += WeaponClass.default.Weight;
-        } else if(ClassIsChildOf(LoadOutSpec[i], TacticalAidGenericClass)) {
+        } else if(ClassIsChildOf(LoadOutSpec[i], class'Engine.QualifiedTacticalAid')) {
           TacticalAidClass = class<QualifiedTacticalAid>(LoadOutSpec[i]);
           total += TacticalAidClass.static.GetInitialWeight();
-        } else if(ClassIsChildOf(LoadOutSpec[i], GrenadeGenericClass)) {
+        } else if(ClassIsChildOf(LoadOutSpec[i], class'Engine.SwatGrenade')) {
           GrenadeClass = class<SwatGrenade>(LoadOutSpec[i]);
           total += GrenadeClass.static.GetInitialWeight();
         }
@@ -128,10 +119,6 @@ simulated function float GetTotalBulk() {
   local class<SwatAmmo> AmmoClass;
 
   local class NightVisionClass; // special case
-  local class OptiwandGenericClass;
-  local class WeaponGenericClass;
-  local class TacticalAidGenericClass;
-  local class GrenadeGenericClass;
 
   for(i = 0; i < Pocket.EnumCount; i++) {
     pock = Pocket(i);
@@ -174,21 +161,16 @@ simulated function float GetTotalBulk() {
       case Pocket_EquipFive:
       case Pocket_EquipSix:
       case Pocket_Toolkit:
-        OptiwandGenericClass = class(DynamicLoadObject("Engine.OptiwandBase", class'class'));
-        WeaponGenericClass = class(DynamicLoadObject("Engine.SwatWeapon", class'class'));
-        TacticalAidGenericClass = class(DynamicLoadObject("Engine.QualifiedTacticalAid", class'class'));
-        GrenadeGenericClass = class(DynamicLoadObject("Engine.SwatGrenade", class'class'));
-
-        if(ClassIsChildOf(LoadOutSpec[i], OptiwandGenericClass)) {
+        if(ClassIsChildOf(LoadOutSpec[i], class'Engine.OptiwandBase')) {
           OptiwandClass = class<OptiwandBase>(LoadOutSpec[i]);
           total += OptiwandClass.default.Bulk;
-        } else if(ClassIsChildOf(LoadOutSpec[i], WeaponGenericClass)) {
+        } else if(ClassIsChildOf(LoadOutSpec[i], class'Engine.SwatWeapon')) {
           WeaponClass = class<SwatWeapon>(LoadOutSpec[i]);
           total += WeaponClass.default.Bulk;
-        } else if(ClassIsChildOf(LoadOutSpec[i], TacticalAidGenericClass)) {
+        } else if(ClassIsChildOf(LoadOutSpec[i], class'Engine.QualifiedTacticalAid')) {
           TacticalAidClass = class<QualifiedTacticalAid>(LoadOutSpec[i]);
           total += TacticalAidClass.static.GetInitialBulk();
-        } else if(ClassIsChildOf(LoadOutSpec[i], GrenadeGenericClass)) {
+        } else if(ClassIsChildOf(LoadOutSpec[i], class'Engine.SwatGrenade')) {
           GrenadeClass = class<SwatGrenade>(LoadOutSpec[i]);
           total += GrenadeClass.static.GetInitialBulk();
         }

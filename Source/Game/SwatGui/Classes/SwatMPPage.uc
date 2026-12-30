@@ -108,9 +108,66 @@ event HandleParameters(string Param1, string Param2, optional int param3)
 {
     Super.HandleParameters( Param1, Param2, param3 );
 
-    SwatGuiController(Controller).SetPlayerNotReady();
-    bPressedReady = false;
+    if (GC.SwatGameState != GAMESTATE_MidGame)
+    {
+        SwatGuiController(Controller).SetPlayerNotReady();
+        bPressedReady = false;
+    }
     MyStartButton.EnableComponent();
+}
+
+event Show()
+{
+    local int i;
+    local bool bSavedPropagateVisibility;
+
+    bSavedPropagateVisibility = PropagateVisibility;
+    PropagateVisibility = false;
+    Super.Show();
+    PropagateVisibility = bSavedPropagateVisibility;
+
+    if (PropagateVisibility)
+    {
+        for (i = 0; i < Controls.Length; i++)
+        {
+            if (Controls[i] == MyMPLoadoutPanel ||
+                Controls[i] == MyMPScoresPanel ||
+                Controls[i] == MyMPAdminPanel ||
+                Controls[i] == MyMPVotingPanel ||
+                Controls[i] == MyCampaignPanel)
+            {
+                continue;
+            }
+            Controls[i].Show();
+        }
+    }
+}
+
+event Activate()
+{
+    local int i;
+    local bool bSavedPropagateActivity;
+
+    bSavedPropagateActivity = PropagateActivity;
+    PropagateActivity = false;
+    Super.Activate();
+    PropagateActivity = bSavedPropagateActivity;
+
+    if (PropagateActivity)
+    {
+        for (i = 0; i < Controls.Length; i++)
+        {
+            if (Controls[i] == MyMPLoadoutPanel ||
+                Controls[i] == MyMPScoresPanel ||
+                Controls[i] == MyMPAdminPanel ||
+                Controls[i] == MyMPVotingPanel ||
+                Controls[i] == MyCampaignPanel)
+            {
+                continue;
+            }
+            Controls[i].Activate();
+        }
+    }
 }
 
 event PostActivate()
@@ -336,7 +393,10 @@ function InternalOnActivate()
 
     DisplayGameInfo();
 
-    MyMPLoadoutPanel.LoadMultiPlayerLoadout();
+    if (GC.SwatGameState != GAMESTATE_MidGame)
+    {
+        MyMPLoadoutPanel.LoadMultiPlayerLoadout();
+    }
 
     SetTimer( 1.0, true );
 

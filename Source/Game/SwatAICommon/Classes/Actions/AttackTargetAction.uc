@@ -166,6 +166,12 @@ latent function ReadyWeapon()
 
 		if (PendingWeapon != None)
 		{
+			// Become a threat as soon as the suspect begins drawing their weapon
+			if (m_Pawn.IsA('SwatEnemy') && !m_Pawn.IsA('SwatUndercover') && !m_Pawn.IsA('SwatGuard') && !ISwatEnemy(m_Pawn).IsAThreat())
+			{
+				ISwatEnemy(m_Pawn).BecomeAThreat();
+			}
+
 			while (PendingWeapon.IsBeingEquipped())
 			{
 //				log("PendingWeapon is being equipped");
@@ -177,8 +183,8 @@ latent function ReadyWeapon()
 			{
 				CurrentWeapon = PendingWeapon;
 
-				// Become a threat after the suspect draws their weapon
-				if ((m_Pawn.IsA('SwatEnemy')) && ((!m_Pawn.IsA('SwatUndercover')) || (!m_Pawn.IsA('SwatGuard'))) && !ISwatEnemy(m_Pawn).IsAThreat() && (m_Pawn.GetActiveItem() != None))
+				// Ensure threat state remains set once the weapon is equipped
+				if (m_Pawn.IsA('SwatEnemy') && !m_Pawn.IsA('SwatUndercover') && !m_Pawn.IsA('SwatGuard') && !ISwatEnemy(m_Pawn).IsAThreat() && (m_Pawn.GetActiveItem() != None))
 				{
 					ISwatEnemy(m_Pawn).BecomeAThreat();
 				}
@@ -245,6 +251,12 @@ latent function AttackTarget(bool WaitForAiming)
 		return;
 	}
 
+	// Become a threat as soon as the suspect begins raising/engaging with their weapon
+	if (m_Pawn.IsA('SwatEnemy') && !m_Pawn.IsA('SwatUndercover') && !m_Pawn.IsA('SwatGuard') && !ISwatEnemy(m_Pawn).IsAThreat())
+	{
+		ISwatEnemy(m_Pawn).BecomeAThreat();
+	}
+
 	if (CurrentWeapon.NeedsReload() && CurrentWeapon.CanReload())
 	{
 		CurrentWeapon.LatentReload();
@@ -284,7 +296,7 @@ latent function AttackTarget(bool WaitForAiming)
 		}
 
 		// Become a threat now
-		if ((m_Pawn.IsA('SwatEnemy')) && ((!m_Pawn.IsA('SwatUndercover')) || (!m_Pawn.IsA('SwatGuard'))) && !ISwatEnemy(m_Pawn).IsAThreat() && (m_Pawn.GetActiveItem() != None))
+		if (m_Pawn.IsA('SwatEnemy') && !m_Pawn.IsA('SwatUndercover') && !m_Pawn.IsA('SwatGuard') && !ISwatEnemy(m_Pawn).IsAThreat() && (m_Pawn.GetActiveItem() != None))
 		{
 			ISwatEnemy(m_Pawn).BecomeAThreat();
 		}

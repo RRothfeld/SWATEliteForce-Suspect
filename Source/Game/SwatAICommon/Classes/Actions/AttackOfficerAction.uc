@@ -136,7 +136,7 @@ latent function MoveToAttackEnemy()
 
 latent function AttackEnemyWithWeapon()
 {
-	if ((m_Pawn.IsA('SwatEnemy')) && ((!m_Pawn.IsA('SwatUndercover')) || (!m_Pawn.IsA('SwatGuard'))) && !ISwatEnemy(m_Pawn).IsAThreat() && (m_Pawn.GetActiveItem() != None))
+	if (m_Pawn.IsA('SwatEnemy') && !m_Pawn.IsA('SwatUndercover') && !m_Pawn.IsA('SwatGuard') && !ISwatEnemy(m_Pawn).IsAThreat() && (m_Pawn.GetActiveItem() != None || m_Pawn.GetPendingItem() != None || ISwatAI(m_Pawn).HasUsableWeapon()))
 	{
 		ISwatEnemy(m_Pawn).BecomeAThreat();
 	}

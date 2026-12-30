@@ -25,6 +25,10 @@ protected latent function CheckWeaponStatus()
 			}
 			else if (CurrentWeapon.IsEmpty() && (BackupWeapon != None))
 			{
+				if (m_Pawn.IsA('SwatEnemy') && !m_Pawn.IsA('SwatUndercover') && !m_Pawn.IsA('SwatGuard') && !ISwatEnemy(m_Pawn).IsAThreat())
+				{
+					ISwatEnemy(m_Pawn).BecomeAThreat();
+				}
 				BackupWeapon.LatentEquip();
 			}
 		}
