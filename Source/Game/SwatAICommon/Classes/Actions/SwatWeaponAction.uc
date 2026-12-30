@@ -144,8 +144,10 @@ static function bool IsAThreatBasedOnAim(Pawn PotentialThreat, Pawn Target)
 	local HandheldEquipment ActiveItem;
 	assert(PotentialThreat != None);
 
-	// if the potential threat does not have a weapon, he's not a threat
+	// if the potential threat does not have a weapon active or being drawn, he's not a threat
 	ActiveItem = PotentialThreat.GetActiveItem();
+	if (ActiveItem == None)
+		ActiveItem = PotentialThreat.GetPendingItem();
 	if ((ActiveItem == None) || ! ActiveItem.IsA('FiredWeapon'))
 		return false;
 
@@ -325,6 +327,11 @@ latent function SwitchWeapons()
 {
 	if (m_Pawn.IsA('SwatEnemy'))
 	{
+		if (!m_Pawn.IsA('SwatUndercover') && !m_Pawn.IsA('SwatGuard') && !ISwatEnemy(m_Pawn).IsAThreat())
+		{
+			ISwatEnemy(m_Pawn).BecomeAThreat();
+		}
+
 		ISwatEnemy(m_Pawn).ThrowWeaponDown();
         ISwatAICharacter(m_Pawn).SetDesiredAIEquipment( AIE_Backup );
 	}
