@@ -311,7 +311,7 @@ private function InternalOnDeActivate()
 defaultproperties
 {
 	OnActivate=InternalOnActivate
-	//OnDeActivate=InternalOnDeActivate
+	OnDeActivate=InternalOnDeActivate
 
 	PlayerActionNames[0]="Kick"
 	PlayerActionNames[1]="Ban"

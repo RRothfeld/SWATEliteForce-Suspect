@@ -45,6 +45,7 @@ A single-use tactical aid for SWAT officers, selectable in the loadout menu (sha
 ---
 
 ### Bug Fixes (SWAT 4 & SEF)
+* **CO-OP Mission Overlay (`M` / `ESC`) Freeze:** Fixed a ~1-second main-thread and listen-server stall when opening the in-game mission overlay by skipping eager activation of hidden `SwatMPPage` tabs, skipping redundant mid-game loadout reloads, cleaning up the admin panel timer, and removing repeated `DynamicLoadObject` calls from `DynamicLoadOutSpec` weight/bulk calculations.
 * **Collision Avoidance Crash:** Fixed `PawnCollisionHandler::IsCollisionRisk` Access Violation crashes (such as when moving over captured suspects or hostages).
 * **Post-Revive AI `LineOfSightTo` Crash:** Guarded `HostageCommanderAction`, `HostageReactionToOfficersAction`, and `EnemyCommanderAction` against destroyed/unconscious pawns after a downed officer is revived.
 * **Explosive Booby Traps Remaining Visible:** Fixed explosive door/world booby traps (and linked door trigger attachments) staying visible after being detonated by a grenade (e.g., flashbang) due to re-entrant damage handling and missing cleanup.
