@@ -58,7 +58,19 @@ A single-use tactical aid for SWAT officers, selectable in the loadout menu (sha
 
 ---
 
-## Installation & Building from Source
+## Installation
+
+### Quick Install (Pre-built Release ZIP)
+
+Requires **SWAT 4 + The Stetchkov Syndicate** (e.g. GOG Gold Edition) with **SWAT: Elite Force v7.2** already installed:
+
+1. Make a **copy** of your existing `SEF` folder inside your SWAT 4 directory (for example, name the copy `SEF_Suspect`, keeping your original `SEF` folder next to it).
+2. Download the latest Suspect Mode ZIP (e.g. `SEF-v7.2-Suspect-v0.4.1.zip`) from the **Releases** page of this repository.
+3. Extract the ZIP directly into that copied folder and overwrite files when prompted.
+4. Launch the mod from inside the copied folder via `LaunchSEF.bat` or `LaunchSEF.exe` (all players in a multiplayer session need the same Suspect Mode install).
+   * For GameSpy-free LAN discovery, allow UDP port `10487` through Windows Firewall on the host if prompted.
+
+### Building from Source
 
 1. **Base SEF Setup:** Follow the [SWAT: Elite Force installation & source build instructions](https://github.com/eezstreet/SWATEliteForce#building-from-source) to place this mod folder inside your SWAT 4 directory alongside `Content` and `ContentExpansion`, and install the base SEF content assets into `Content/`.
 2. **Mod Assets:** The custom First Aid Kit assets (`Content/Textures/FirstAidKitTex.utx` and `Content/Sounds/FirstAidKitSnd.uax`) are already included in this repository.
@@ -72,5 +84,6 @@ A single-use tactical aid for SWAT officers, selectable in the loadout menu (sha
 
 ## License & Credits
 
-* Built on **SWAT: Elite Force v7.2** by eezstreet and contributors (see [CREDITS.md](CREDITS.md)).
+* Built on **SWAT: Elite Force v7.2** by **eezstreet** and contributors (see [CREDITS.md](CREDITS.md)). Huge thanks to eezstreet for making SEF open source and providing the modding scripts that made this spinoff possible.
+* **AI Disclosure:** Only the programming/code changes for this mod were created with AI assistance (Google Antigravity).
 * Licensed under the **GNU General Public License v2** (see [LICENSE.md](LICENSE.md)).
